@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>カロリー消費計算</title><style>
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Noto Sans JP',sans-serif;background:#0f172a;color:#e2e8f0;min-height:100vh}
+header{padding:2rem;text-align:center;border-bottom:1px solid rgba(255,255,255,.1);background:linear-gradient(135deg,#1a0505,#0f172a)}
+h1{font-size:1.8rem;margin-bottom:.4rem}.sub{color:#94a3b8;font-size:.9rem}
+main{max-width:700px;margin:2rem auto;padding:0 1.5rem}
+.panel{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:1.5rem;margin-bottom:1.5rem}
+h2{color:#ef4444;margin-bottom:1rem;font-size:1.05rem}
+.btn{padding:.7rem 1.5rem;background:#ef4444;border:none;border-radius:6px;color:#000;cursor:pointer;font-size:.9rem;font-family:inherit;font-weight:700;margin:.3rem;transition:opacity .2s}.btn:hover{opacity:.8}
+input,select{width:100%;padding:.7rem;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:6px;color:#e2e8f0;font-family:inherit;font-size:.9rem;margin:.3rem 0}
+input:focus,select:focus{outline:none;border-color:#ef4444}
+label{font-size:.85rem;color:#94a3b8}
+.big{font-size:2.5rem;font-weight:900;color:#ef4444;text-align:center}
+</style></head><body>
+<header><h1>🔥 カロリー消費計算</h1><p class="sub">運動の種類・時間から消費カロリーを計算</p></header>
+<main><div class="panel">
+<h2>運動カロリー消費計算</h2>
+<label>体重 (kg)</label><input type="number" id="weight" placeholder="65">
+<label>運動の種類</label>
+<select id="exercise">
+  <option value="3.5">ウォーキング（普通）</option>
+  <option value="7">ランニング（7km/h）</option>
+  <option value="10">ランニング（10km/h）</option>
+  <option value="5">水泳</option>
+  <option value="4">自転車（のんびり）</option>
+  <option value="8">自転車（激しい）</option>
+  <option value="5">筋トレ</option>
+  <option value="3">ヨガ・ストレッチ</option>
+  <option value="6">縄跳び</option>
+  <option value="4">ダンス</option>
+</select>
+<label>運動時間（分）</label><input type="number" id="mins" placeholder="30">
+<button class="btn" onclick="calc()" style="width:100%;margin-top:.5rem">計算する</button>
+<div id="result" style="display:none;margin-top:1rem">
+  <div class="big" id="kcal"></div>
+  <div style="text-align:center;color:#94a3b8;font-size:.85rem;margin:.5rem 0">消費カロリー</div>
+  <div id="equiv" style="text-align:center;color:#94a3b8;font-size:.9rem;margin-top:.5rem"></div>
+</div>
+</div></main><script>
+function calc(){
+  const w=parseFloat(document.getElementById("weight").value);
+  const met=parseFloat(document.getElementById("exercise").value);
+  const m=parseInt(document.getElementById("mins").value);
+  if(!w||!m){alert("体重と時間を入力してください");return;}
+  const kcal=Math.round(met*w*(m/60));
+  document.getElementById("kcal").textContent=kcal+" kcal";
+  const equivs=[[kcal/150,"ご飯"],[kcal/200,"食パン1枚"],[kcal/40,"チョコ1かけ"],[kcal/85,"バナナ"]];
+  const eq=equivs.sort((a,b)=>Math.abs(a[0]-1)-Math.abs(b[0]-1))[0];
+  document.getElementById("equiv").textContent="≈ "+eq[1]+" "+eq[0].toFixed(1)+"個分";
+  document.getElementById("result").style.display="block";
+}</script></body></html>
